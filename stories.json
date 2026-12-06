@@ -1,5 +1,5 @@
 {
-  "counts_line": "28 STORIES  ·  9 REGIONS  ·  13 ILLUSTRATED",
+  "counts_line": "38 STORIES  ·  10 REGIONS  ·  13 ILLUSTRATED",
   "date_check": "Left out on purpose (reported 4 Dec or earlier): Nvidia's delayed 10-Q, the Waltz pick, TSMC's fab, Spain's election.",
   "date_label": "SUNDAY 6 DECEMBER 2026",
   "date_short": "6 DEC 2026",
@@ -345,6 +345,116 @@
       "scene": "",
       "source": "Dutch court",
       "status": "REPORTED"
+    },
+    {
+      "body": "",
+      "headline": "Brentford hold Man City 1–1, Thiago late equaliser",
+      "n": 29,
+      "pin": null,
+      "pin_label": "",
+      "region": "SPORT",
+      "scene": "",
+      "source": "Sportradar",
+      "status": "CONFIRMED"
+    },
+    {
+      "body": "",
+      "headline": "Nottingham Forest 0–0 Brighton, stalemate at City Ground",
+      "n": 30,
+      "pin": null,
+      "pin_label": "",
+      "region": "SPORT",
+      "scene": "",
+      "source": "Sportradar",
+      "status": "CONFIRMED"
+    },
+    {
+      "body": "",
+      "headline": "Bondi Beach marks one year since attack, 15,000 expected",
+      "n": 31,
+      "pin": null,
+      "pin_label": "",
+      "region": "OCEANIA",
+      "scene": "",
+      "source": "Reuters",
+      "status": "CONFIRMED"
+    },
+    {
+      "body": "",
+      "headline": "CIA chief: Iran out of oil revenue by end of December",
+      "n": 32,
+      "pin": null,
+      "pin_label": "",
+      "region": "USA",
+      "scene": "",
+      "source": "TASS",
+      "status": "CONFIRMED"
+    },
+    {
+      "body": "",
+      "headline": "Ukraine strikes chemical plant in Russia's Tver region",
+      "n": 33,
+      "pin": null,
+      "pin_label": "",
+      "region": "EUROPE · RUSSIA",
+      "scene": "",
+      "source": "Kyiv Independent",
+      "status": "REPORTED"
+    },
+    {
+      "body": "",
+      "headline": "Chelsea thrash 10-man Liverpool 3–0 at Stamford Bridge",
+      "n": 34,
+      "pin": null,
+      "pin_label": "",
+      "region": "SPORT",
+      "scene": "",
+      "source": "Reuters",
+      "status": "OFFICIAL"
+    },
+    {
+      "body": "",
+      "headline": "Inter fight back from 4–1 down to draw 4–4 at Frosinone",
+      "n": 35,
+      "pin": null,
+      "pin_label": "",
+      "region": "SPORT",
+      "scene": "",
+      "source": "inter.it",
+      "status": "OFFICIAL"
+    },
+    {
+      "body": "",
+      "headline": "Hegseth urges Congress to back $1.5tn Pentagon budget",
+      "n": 36,
+      "pin": null,
+      "pin_label": "",
+      "region": "USA",
+      "scene": "",
+      "source": "Reuters",
+      "status": "CONFIRMED"
+    },
+    {
+      "body": "",
+      "headline": "Qatar delays North Field West LNG expansion",
+      "n": 37,
+      "pin": null,
+      "pin_label": "",
+      "region": "MIDDLE EAST · QATAR",
+      "scene": "",
+      "source": "BOE Report",
+      "status": "CONFIRMED"
+    },
+    {
+      "body": "",
+      "headline": "Leeds beat Ipswich 2–1, Calvert-Lewin 91st-minute winner",
+      "n": 38,
+      "pin": null,
+      "pin_label": "",
+      "region": "SPORT",
+      "scene": "",
+      "source": "leedsunited.com",
+      "status": "OFFICIAL"
     }
   ],
   "subhead": "Bitcoin's bloody weekend — $40,833, its lowest since January 2024",

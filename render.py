@@ -564,51 +564,54 @@ def render(data):
         mini_panel(d, x, y, mw, mh, st)
 
     # --- also-on list ---------------------------------------------------
+    # 25 rows need 9 rows x 13px; the region chips moved onto the header
+    # line to free the 24px they used to take below the list.
     ly = 814
     n_rest = len(rest)
+    dc_lines = wrap(d, data["date_check"], font(SANS, 11), W - 130)[:2]
+    box_h = 22 + 12 * len(dc_lines)
     d.text((10, ly), f"ALSO ON {data['date_short']}  —  {n_rest} more stories, each with its source",
            fill=INK, font=font(SANS_B, 13))
+    # region chips on the header line, after the heading
+    regions = Counter()
+    for st in stories[:13]:
+        regions[st["region"].split(" · ")[0]] += 1
+    hx = 10 + text_w(d, f"ALSO ON {data['date_short']}  —  {n_rest} more stories, each with its source",
+                     font(SANS_B, 13)) + 16
+    d.text((hx, ly + 2), "REGIONS:", fill=INK, font=font(SANS_B, 10))
+    cx = hx + text_w(d, "REGIONS:  ", font(SANS_B, 10))
+    palette = [(27, 122, 61), (11, 114, 133), (168, 106, 0), (179, 38, 30),
+               (90, 60, 140), (180, 80, 20), (40, 90, 160), (120, 90, 40)]
+    for j, (reg, cnt) in enumerate(regions.items()):
+        chip = f"{reg} {cnt}"
+        cf2 = font(SANS_B, 9)
+        cw = int(text_w(d, chip, cf2)) + 10
+        d.rounded_rectangle([cx, ly, cx + cw, ly + 17], radius=4,
+                            fill=palette[j % len(palette)])
+        d.text((cx + 5, ly + 3), chip, fill=(255, 255, 255), font=cf2)
+        cx += cw + 5
     d.line([10, ly + 20, W - 10, ly + 20], fill=INK, width=2)
     rows = max(1, math.ceil(n_rest / 3))
-    avail = 1004 - 8 - 38 - 22 - (ly + 24)
-    row_h = max(18, min(26, avail // rows)) if rows else 26
+    avail = 1002 - 6 - box_h - (ly + 24)
+    row_h = max(13, min(26, avail // rows)) if rows else 26
     col_w = (W - 20) // 3
     for i, st in enumerate(rest):
         row, col = divmod(i, 3)
         x = 10 + col * col_w
         y = ly + 24 + row * row_h
         num = f"{st['n']}"
-        d.text((x, y), num, fill=RED, font=font(SANS_B, 11))
-        nx = x + text_w(d, num + " ", font(SANS_B, 11))
-        head = trunc(d, st["headline"], font(SANS, 11), col_w - (nx - x) - 72)
-        d.text((nx, y), head, fill=INK, font=font(SANS, 11))
+        d.text((x, y), num, fill=RED, font=font(SANS_B, 10))
+        nx = x + text_w(d, num + " ", font(SANS_B, 10))
+        head = trunc(d, st["headline"], font(SANS, 10), col_w - (nx - x) - 72)
+        d.text((nx, y), head, fill=INK, font=font(SANS, 10))
         sx = x + col_w - 68
-        src = trunc(d, st["source"], font(SANS, 10), 66)
-        d.text((sx, y + 1), src, fill=GREY, font=font(SANS, 10))
+        src = trunc(d, st["source"], font(SANS, 9), 66)
+        d.text((sx, y + 1), src, fill=GREY, font=font(SANS, 9))
     list_end = ly + 24 + rows * row_h
-
-    # --- region chips ---------------------------------------------------
-    regions = Counter()
-    for st in stories[:13]:
-        regions[st["region"].split(" · ")[0]] += 1
     cy = list_end + 6
-    cx = 10
-    d.text((cx, cy + 2), "REGIONS:", fill=INK, font=font(SANS_B, 11))
-    cx += text_w(d, "REGIONS:  ", font(SANS_B, 11))
-    palette = [(27, 122, 61), (11, 114, 133), (168, 106, 0), (179, 38, 30),
-               (90, 60, 140), (180, 80, 20), (40, 90, 160), (120, 90, 40)]
-    for j, (reg, cnt) in enumerate(regions.items()):
-        chip = f"{reg} {cnt}"
-        cf2 = font(SANS_B, 10)
-        cw = int(text_w(d, chip, cf2)) + 12
-        d.rounded_rectangle([cx, cy, cx + cw, cy + 18], radius=4,
-                            fill=palette[j % len(palette)])
-        d.text((cx + 6, cy + 3), chip, fill=(255, 255, 255), font=cf2)
-        cx += cw + 6
 
     # --- date check -----------------------------------------------------
-    dc_lines = wrap(d, data["date_check"], font(SANS, 11), W - 130)[:2]
-    box_h = 22 + 12 * len(dc_lines)
+    # dc_lines / box_h computed above (needed for the list budget)
     dy = min(cy + 26, 1002 - box_h)
     d.rectangle([10, dy, W - 10, dy + box_h], outline=RED, width=2)
     d.text((16, dy + 4), "DATE CHECK", fill=RED, font=font(SANS_B, 11))
